@@ -10,8 +10,9 @@ Volt-Shift is an interactive powertrain simulation platform and energy managemen
 
 | Contributor | Role | Focus Areas |
 |---|---|---|
-| **Parth Sachdeva** ([@ParthSachdeva26](https://github.com/ParthSachdeva26)) | **Frontend Engineering & UI** | Next.js 14 App Router, in-browser simulation engine (FISTA MPC & ML policy), Tailwind CSS design system, and interactive telemetry charts. |
+| **Parth Sachdeva** ([@ParthSachdeva26](https://github.com/ParthSachdeva26)) | **Frontend Engineering & UI** | Next.js 15 App Router, in-browser simulation engine (FISTA MPC & ML policy), Tailwind CSS design system, and interactive telemetry charts. |
 | **Raj Maheshwari** ([@rajmaheshwari3001-dev](https://github.com/rajmaheshwari3001-dev)) | **Backend Architecture & Security** | Supabase database schema, PostgreSQL 17 migrations, 30-assertion Row Level Security (RLS) test suite, and seed synchronization tooling. |
+| **Updesh Singh** ([@updeshsingh9063](https://github.com/updeshsingh9063)) | **ML Pipeline, Control & Embedded Export** | NASA PCoE & FASTSim data pipeline, XGBoost forecaster, GP surrogates, OSQP MPC, policy distillation, C99 ECU export & SIL verification. |
 
 ---
 
@@ -19,7 +20,7 @@ Volt-Shift is an interactive powertrain simulation platform and energy managemen
 
 ```
 Volt-Shift/
-├── frontend/               # Next.js 14 web application (Vercel)
+├── frontend/               # Next.js 15 web application (Vercel)
 │   ├── src/app/            # App Router: simulation lab, vehicle tuner, drive cycles, auth
 │   ├── src/components/     # UI design system, interactive SVG/Canvas charts, landing narrative
 │   ├── src/lib/hess/       # In-browser client-side physics and ML controller engine
@@ -27,10 +28,17 @@ Volt-Shift/
 ├── backend/                # Supabase database & server tooling
 │   ├── supabase/migrations/# SQL migrations (0001_init, 0002_seed, 0003_harden_functions)
 │   └── scripts/            # 30-assertion RLS test suite, migration runner, health scan
-└── docs/                   # Architectural & research documentation
-    ├── 01-research-and-discovery.md
-    ├── 02-design-system.md
-    └── 03-backend.md
+├── model-training/         # Python ML pipeline, MPC solver & C99 export
+│   ├── src/voltsplit/      # Data prep, physics model, surrogates, MPC, distillation, SIL
+│   ├── exports/c/          # Dependency-free C99 ECU controller (hess_policy.c / .h)
+│   └── tests/              # Pytest verification suite
+├── docs/                   # Architectural, ML & deployment documentation
+│   ├── 01-research-and-discovery.md
+│   ├── 02-design-system.md
+│   ├── 03-backend.md
+│   ├── 04-ml-pipeline.md
+│   └── 05-deployment.md
+└── PROJECT_REPORT.md       # Complete engineering & experimental report
 ```
 
 ---
@@ -76,10 +84,17 @@ npm install
 npm run db:test   # Runs the 30-assertion RLS security test suite
 ```
 
+### 3. ML Training & Verification
+```bash
+cd model-training
+pip install -r requirements.txt
+python -m pytest  # Runs physics parity, MPC, causality, and export tests
+```
+
 ---
 
 ## Tech Stack
 
-- **Frontend:** Next.js 14, React 18, TypeScript, Tailwind CSS, Lucide Icons, SVG/Canvas Charting.
+- **Frontend:** Next.js 15, React 19, TypeScript, Tailwind CSS v4, Three.js, Lucide Icons, SVG/Canvas Charting.
 - **Backend / Database:** PostgreSQL 17, Supabase Auth, Row Level Security (RLS).
-- **Control & Simulation:** In-browser FISTA accelerated projected-gradient MPC solver, Random Forest distilled policy.
+- **ML, Control & Embedded:** Python (XGBoost, scikit-learn, CVXPY/OSQP), FISTA projected-gradient MPC, Random Forest distilled policy, C99 ECU export.
