@@ -1,6 +1,8 @@
-﻿# Volt-Shift (Project 96)
+# Volt-Shift (Project 96)
 
 > **Machine Learning-Based Approach for Reduction of Energy Consumption in Hybrid Energy Storage Electric Vehicles (HESS)**
+
+**Live Demo (Vercel):** [https://ev-energy-optimization.vercel.app/](https://ev-energy-optimization.vercel.app/)
 
 Volt-Shift is an interactive powertrain simulation platform and energy management laboratory for battery + supercapacitor electric vehicles. It enables engineers and researchers to evaluate real-time power splitting strategies under standard driving cycles (WLTC Class 3b, US06, UDDS, HWFET), minimizing total energy consumption and protecting the battery from aggressive current degradation.
 
